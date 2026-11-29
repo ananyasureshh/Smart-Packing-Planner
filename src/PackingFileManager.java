@@ -1,0 +1,53 @@
+import java.util.ArrayList;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class PackingFileManager {
+
+    public static void saveList(ArrayList<PackingItem> list, String fileName) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
+            for (PackingItem item : list) {
+                writer.write(item.isPacked() + "\t" + item.getName());
+                writer.newLine();
+            }
+
+            System.out.println("Packing list saved successfully.");
+        } catch (IOException e) {
+            System.out.println("Error saving packing list.");
+        }
+    }
+
+    public static boolean loadList(ArrayList<PackingItem> list, String fileName) {
+        ArrayList<PackingItem> loadedList = new ArrayList<>();
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split("\t", 2);
+
+                if (parts.length == 2) {
+                    PackingItem item = new PackingItem(parts[1]);
+
+                    if (Boolean.parseBoolean(parts[0])) {
+                        item.markPacked();
+                    }
+
+                    loadedList.add(item);
+                }
+            }
+
+            list.clear();
+            list.addAll(loadedList);
+            System.out.println("Packing list loaded successfully.");
+            return true;
+
+        } catch (IOException e) {
+            System.out.println("Error loading packing list.");
+            return false;
+        }
+    }
+}
