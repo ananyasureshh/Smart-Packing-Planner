@@ -4,7 +4,7 @@ public class PackingPlanner {
 
     public static ArrayList<PackingItem> generateBasicList(int days) {
         ArrayList<PackingItem> packingList = new ArrayList<>();
-
+	// Creates the essential packing items and adjusts quantities based on trip duration.
         packingList.add(new PackingItem("Phone", PackingCategory.ELECTRONICS));
         packingList.add(new PackingItem("Phone charger", PackingCategory.ELECTRONICS));
         packingList.add(new PackingItem("Toothbrush", PackingCategory.TOILETRIES));

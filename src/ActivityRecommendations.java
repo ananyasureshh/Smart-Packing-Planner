@@ -3,6 +3,7 @@ import java.util.ArrayList;
 public class ActivityRecommendations {
 
     public static void addRecommendations(ArrayList<PackingItem> list, String activity) {
+	// Adds items based on the activities selected for the trip.
         if (activity.equalsIgnoreCase("beach")) {
             list.add(new PackingItem("Sunscreen"));
             list.add(new PackingItem("Sunglasses"));

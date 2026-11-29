@@ -7,7 +7,7 @@ public class PackingChecklist {
             Scanner scanner) {
 
         boolean running = true;
-
+	// Updates the selected item's packed status based on the user's choice.
         while (running) {
             System.out.println("\nPacking Checklist");
 
