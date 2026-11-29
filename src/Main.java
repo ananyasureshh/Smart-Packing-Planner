@@ -13,22 +13,45 @@ public class Main {
         int days = TripDurationInput.getTripDays(scanner);
         ArrayList<PackingItem> packingList = PackingPlanner.generateBasicList(days);
 
-        System.out.println("\nChoose an activity:");
-        System.out.println("1. Beach");
-        System.out.println("2. Hiking");
-        System.out.println("3. Camping");
-        System.out.println("4. None");
+	System.out.println("\nChoose activities:");
 
-        String activityChoice = getChoice(scanner, "Enter choice: ");
+	System.out.println("1. Beach");
 
-        if (activityChoice.equals("1")) {
-            ActivityRecommendations.addRecommendations(packingList, "beach");
-        } else if (activityChoice.equals("2")) {
-            ActivityRecommendations.addRecommendations(packingList, "hiking");
-        } else if (activityChoice.equals("3")) {
-            ActivityRecommendations.addRecommendations(packingList, "camping");
-        }
+	System.out.println("2. Hiking");
 
+	System.out.println("3. Camping");
+
+	System.out.println("4. None");
+
+	String activityChoice = getChoice(scanner,
+        	"Enter choices separated by commas: ");
+
+	String[] activities = activityChoice.split(",");
+
+	for (String activity : activities) {
+
+    		String selectedActivity = activity.trim();
+
+    		if (selectedActivity.equals("1")) {
+
+        		ActivityRecommendations.addRecommendations(packingList, "beach");
+
+    		} else if (selectedActivity.equals("2")) {
+
+        		ActivityRecommendations.addRecommendations(packingList, "hiking");
+
+    		} else if (selectedActivity.equals("3")) {
+
+        		ActivityRecommendations.addRecommendations(packingList, "camping");
+
+    		} else if (!selectedActivity.equals("4")
+            		&& !selectedActivity.isEmpty()) {
+
+        		System.out.println("Invalid activity choice: " + selectedActivity);
+
+   		 }
+
+	}
         System.out.println("\nChoose a trip profile:");
         System.out.println("1. Business");
         System.out.println("2. Weekend");
