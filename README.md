@@ -166,6 +166,7 @@ The user can then choose from the main menu to manage the packing list, track pa
 - [x] Implement trip duration input
 - [x] Generate basic packing lists
 - [x] Add activity-specific recommendations
+- [x] Support multiple activities and combine recommendations without duplicates
 - [x] Add trip profile recommendations
 - [x] Implement packing checklist
 - [x] Add packed/unpacked functionality
@@ -179,7 +180,6 @@ The user can then choose from the main menu to manage the packing list, track pa
 - [x] Add packing categories
 - [x] Add item quantities
 - [x] Compile and test program functionality
-- [x] Support multiple activities and combine recommendations without duplicates
 - [ ] Add a graphical user interface
 - [ ] Add weather-based packing recommendations
 - [ ] Expand activity and travel recommendations
