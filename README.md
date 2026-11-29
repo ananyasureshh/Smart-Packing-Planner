@@ -5,6 +5,25 @@ A Java terminal application that generates customizable packing lists based on t
 
 Packing for a trip can be stressful because travelers often forget important items or pack things they do not need. The goal of Smart Packing Planner is to simplify the packing process by automatically generating a personalized packing list based on a user's trip details, while allowing them to customize items and keep track of what they have packed.
 
+## Working MVP (Section 2.1)
+
+The Minimum Viable Product (MVP) for Smart Packing Planner focuses on helping travelers prepare for trips by generating packing lists based on trip duration and selected activities.
+
+### MVP Features (HW9 Do Quadrant)
+
+- [x] Enter trip duration
+- [x] Select a trip activity
+- [x] Generate a personalized packing list
+- [x] Add custom packing items
+- [x] Mark items packed or unpacked
+- [x] View packed and remaining items
+
+### MVP Testing
+
+The application is tested using normal inputs and edge cases, including different trip durations, activity selections, invalid menu choices, custom items, packing checklist updates, and packing progress.
+
+The application can be cloned from GitHub, compiled using `javac`, and launched from a fresh terminal using the setup instructions below.
+
 ## How It Works
 
 Smart Packing Planner asks the user for their trip duration, planned activity, and trip profile. Based on this information, it generates a packing list containing essential items and additional recommendations.
