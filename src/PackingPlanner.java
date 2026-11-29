@@ -13,10 +13,9 @@ public class PackingPlanner {
         packingList.add(new PackingItem("Shampoo"));
         packingList.add(new PackingItem("Pajamas"));
         packingList.add(new PackingItem("Walking shoes"));
-
-        packingList.add(new PackingItem(days + " shirts"));
-        packingList.add(new PackingItem(days + " pairs of underwear"));
-        packingList.add(new PackingItem(days + " pairs of socks"));
+        packingList.add(new PackingItem("Shirts", days));
+        packingList.add(new PackingItem("Underwear", days));
+        packingList.add(new PackingItem("Socks", days));
 
         if (days >= 3) {
             packingList.add(new PackingItem("Extra outfit"));

@@ -10,7 +10,8 @@ public class PackingSummary {
 
         for (PackingItem item : list) {
             if (item.isPacked()) {
-                System.out.println("- " + item.getName());
+		String quantity = item.getQuantity() > 1 ? " (x" + item.getQuantity() + ")" : "";
+		System.out.println("- " + item.getName() + quantity);
                 packedCount++;
             }
         }
@@ -24,7 +25,8 @@ public class PackingSummary {
 
         for (PackingItem item : list) {
             if (!item.isPacked()) {
-                System.out.println("- " + item.getName());
+		String quantity = item.getQuantity() > 1 ? " (x" + item.getQuantity() + ")" : "";
+		System.out.println("- " + item.getName() + quantity);
                 unpackedCount++;
             }
         }

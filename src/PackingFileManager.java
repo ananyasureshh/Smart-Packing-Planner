@@ -10,7 +10,7 @@ public class PackingFileManager {
     public static void saveList(ArrayList<PackingItem> list, String fileName) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
             for (PackingItem item : list) {
-                writer.write(item.isPacked() + "\t" + item.getName());
+                writer.write(item.getQuantity() + "\t" + item.isPacked() + "\t" + item.getName());
                 writer.newLine();
             }
 
@@ -27,9 +27,18 @@ public class PackingFileManager {
             String line;
 
             while ((line = reader.readLine()) != null) {
-                String[] parts = line.split("\t", 2);
+                String[] parts = line.split("\t", 3);
 
-                if (parts.length == 2) {
+                if (parts.length == 3) {
+                    int quantity = Integer.parseInt(parts[0]);
+                    PackingItem item = new PackingItem(parts[2], quantity);
+
+                    if (Boolean.parseBoolean(parts[1])) {
+                        item.markPacked();
+                    }
+
+                    loadedList.add(item);
+                } else if (parts.length == 2) {
                     PackingItem item = new PackingItem(parts[1]);
 
                     if (Boolean.parseBoolean(parts[0])) {
@@ -45,7 +54,7 @@ public class PackingFileManager {
             System.out.println("Packing list loaded successfully.");
             return true;
 
-        } catch (IOException e) {
+        } catch (IOException | NumberFormatException e) {
             System.out.println("Error loading packing list.");
             return false;
         }

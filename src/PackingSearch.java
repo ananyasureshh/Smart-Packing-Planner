@@ -10,7 +10,9 @@ public class PackingSearch {
         for (PackingItem item : list) {
             if (item.getName().toLowerCase().contains(search.toLowerCase())) {
                 String status = item.isPacked() ? "[X]" : "[ ]";
-                System.out.println(status + " " + item.getName());
+		String quantity = item.getQuantity() > 1 ? " (x" + item.getQuantity() + ")" : "";
+		System.out.println(status + " " + item.getName() + quantity);
+
                 found = true;
             }
         }

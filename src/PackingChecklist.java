@@ -13,7 +13,8 @@ public class PackingChecklist {
             for (int i = 0; i < list.size(); i++) {
                 PackingItem item = list.get(i);
                 String status = item.isPacked() ? "[X]" : "[ ]";
-                System.out.println((i + 1) + ". " + status + " " + item.getName());
+		String quantity = item.getQuantity() > 1 ? " (x" + item.getQuantity() + ")" : "";
+		System.out.println((i + 1) + ". " + status + " " + item.getName() + quantity);
             }
 
             System.out.println("\nEnter item number to update, or 0 to exit:");
