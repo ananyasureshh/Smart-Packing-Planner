@@ -160,6 +160,7 @@ The user can then choose from the main menu to manage the packing list, track pa
 - [x] Add packing categories
 - [x] Add item quantities
 - [x] Compile and test program functionality
+- [x] Support multiple activities and combine recommendations without duplicates
 - [ ] Add a graphical user interface
 - [ ] Add weather-based packing recommendations
 - [ ] Expand activity and travel recommendations
