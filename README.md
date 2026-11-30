@@ -186,7 +186,7 @@ The user can then choose from the main menu to manage the packing list, track pa
 
 ## Demo
 
-[Add your video walkthrough link here](YOUR_VIDEO_LINK_HERE)
+https://youtu.be/O9gJtIblUfg
 
 ## Author
 
